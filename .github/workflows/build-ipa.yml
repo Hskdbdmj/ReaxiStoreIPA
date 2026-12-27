@@ -1,0 +1,46 @@
+name: Build ReaxiStore IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build unsigned iOS app
+        run: |
+          xcodebuild \
+            -project ReaxiStore.xcodeproj \
+            -scheme ReaxiStore \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            ONLY_ACTIVE_ARCH=NO \
+            build
+
+      - name: Package ReaxiStore.ipa
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/ReaxiStore.app Payload/
+          zip -qry ReaxiStore.ipa Payload
+          ls -lh ReaxiStore.ipa
+
+      - name: Upload ReaxiStore.ipa artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ReaxiStore-IPA
+          path: ReaxiStore.ipa

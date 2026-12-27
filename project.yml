@@ -1,0 +1,26 @@
+name: ReaxiStore
+options:
+  bundleIdPrefix: com.reaxi
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  ReaxiStore:
+    type: application
+    platform: iOS
+    sources:
+      - path: ReaxiStore
+        excludes:
+          - Info.plist
+    resources:
+      - path: ReaxiStore/reaxi-store-app.html
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.reaxi.store
+        PRODUCT_NAME: ReaxiStore
+        INFOPLIST_FILE: ReaxiStore/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_VERSION: "5.9"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        ENABLE_BITCODE: NO
